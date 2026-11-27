@@ -11,24 +11,24 @@ import { AnalyticsPage } from './pages/AnalyticsPage';
 import { UserManagementPage } from './pages/UserManagementPage';
 import { SettingsPage } from './pages/SettingsPage';
 
-import { 
-  UserRole, 
-  User, 
-  LocationItem, 
-  Region, 
-  VerificationLog, 
-  ActivityLog 
+import {
+  UserRole,
+  User,
+  LocationItem,
+  Region,
+  VerificationLog,
+  ActivityLog
 } from './types';
 
-import { 
-  INITIAL_USERS, 
-  REGIONS_DATA, 
-  INITIAL_LOCATIONS, 
-  INITIAL_VERIFICATION_LOGS, 
-  INITIAL_ACTIVITY_LOGS 
+import {
+  INITIAL_USERS,
+  REGIONS_DATA,
+  INITIAL_LOCATIONS,
+  INITIAL_VERIFICATION_LOGS,
+  INITIAL_ACTIVITY_LOGS
 } from './data/mockData';
 
-import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 
 function AppLayout() {
   const navigate = useNavigate();
@@ -233,8 +233,8 @@ function AppLayout() {
             <Route path="/direktori/ngo" element={<DirectoryPage type="ngo" locations={locations} regions={regions} currentUser={currentUser} onAddNew={() => navigate('/kontribusi/tambah')} />} />
 
             {/* 4. KONTRIBUSI & MARKING */}
-            <Route 
-              path="/kontribusi/tambah" 
+            <Route
+              path="/kontribusi/tambah"
               element={
                 <ContributionAddPage
                   currentUser={currentUser}
@@ -243,11 +243,11 @@ function AppLayout() {
                   onAddLocation={handleAddLocation}
                   onNavigateToQueue={() => navigate('/kontribusi/antrian')}
                 />
-              } 
+              }
             />
             <Route path="/kontribusi/edit" element={<DirectoryPage type="mosque" locations={locations} regions={regions} currentUser={currentUser} onAddNew={() => navigate('/kontribusi/tambah')} />} />
-            <Route 
-              path="/kontribusi/antrian" 
+            <Route
+              path="/kontribusi/antrian"
               element={
                 <VerificationQueuePage
                   currentUser={currentUser}
@@ -255,7 +255,7 @@ function AppLayout() {
                   verificationLogs={verificationLogs}
                   onVerify={handleVerifyLocation}
                 />
-              } 
+              }
             />
 
             {/* 5. AI BI */}
@@ -288,9 +288,9 @@ function AppLayout() {
 
 export function App() {
   return (
-    <BrowserRouter>
-      <AppLayout />
-    </BrowserRouter>
+      <HashRouter>
+        <AppLayout />
+    </HashRouter >
   );
 }
 
