@@ -115,7 +115,7 @@ export const ContributionAddPage: React.FC<ContributionAddPageProps> = ({
   }
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(340px, 1fr) 1.2fr', gap: '24px' }}>
+    <div className="responsive-split-grid">
       {/* Form Left Side */}
       <form onSubmit={handleSubmit} className="card" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
         <div style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -126,7 +126,7 @@ export const ContributionAddPage: React.FC<ContributionAddPageProps> = ({
         {/* Tipe Lokasi */}
         <div className="input-group">
           <label className="input-label">Tipe Entitas Kultural & Pendidikan *</label>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '6px' }}>
             <button
               type="button"
               onClick={() => setPoiType('mosque')}
@@ -204,7 +204,7 @@ export const ContributionAddPage: React.FC<ContributionAddPageProps> = ({
         </div>
 
         {/* Hierarki Wilayah Kemendagri */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px' }}>
           <div className="input-group">
             <label className="input-label">Provinsi *</label>
             <select value={selectedProvince} onChange={(e) => setSelectedProvince(e.target.value)} className="input-control">
@@ -219,7 +219,7 @@ export const ContributionAddPage: React.FC<ContributionAddPageProps> = ({
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px' }}>
           <div className="input-group">
             <label className="input-label">Kecamatan *</label>
             <select value={selectedKecamatan} onChange={(e) => setSelectedKecamatan(e.target.value)} className="input-control">
@@ -235,7 +235,7 @@ export const ContributionAddPage: React.FC<ContributionAddPageProps> = ({
         </div>
 
         {/* Koordinat Lat / Lng */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px' }}>
           <div className="input-group">
             <label className="input-label">Latitude (Lintang) *</label>
             <input type="number" step="any" value={lat} onChange={(e) => setLat(parseFloat(e.target.value))} className="input-control" />
@@ -259,7 +259,7 @@ export const ContributionAddPage: React.FC<ContributionAddPageProps> = ({
         </div>
 
         {/* Afiliasi Ormas & Kapasitas */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '10px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px' }}>
           <div className="input-group">
             <label className="input-label">Afiliasi Ormas</label>
             <select value={ormas} onChange={(e) => setOrmas(e.target.value as OrmasAffiliation)} className="input-control">

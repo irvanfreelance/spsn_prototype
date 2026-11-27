@@ -74,7 +74,7 @@ export const VerificationQueuePage: React.FC<VerificationQueuePageProps> = ({
       </div>
 
       {/* Main Verification Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: selectedLoc ? '1.2fr 1fr' : '1fr', gap: '20px' }}>
+      <div className={selectedLoc ? 'responsive-queue-grid' : ''} style={!selectedLoc ? { display: 'grid', gridTemplateColumns: '1fr', gap: '20px' } : undefined}>
         {/* Pending Submissions Table */}
         <div className="card">
           <div style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '12px', marginBottom: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

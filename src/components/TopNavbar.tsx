@@ -98,7 +98,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
         <div className="role-switcher-card" title="Ganti Peran Pengguna untuk Simulasi Akses Fitur">
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <Shield size={16} color="#10B981" />
-            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
+            <span className="role-label-text" style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
               Role:
             </span>
           </div>
@@ -135,7 +135,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           }}>
             {currentUser.name.charAt(0)}
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <div className="navbar-user-info" style={{ display: 'flex', flexDirection: 'column' }}>
             <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-main)', lineHeight: 1.2 }}>
               {currentUser.name}
             </span>

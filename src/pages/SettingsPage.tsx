@@ -69,7 +69,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ currentUser, isSyste
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
             <div className="card" style={{ padding: '12px', background: 'rgba(0,0,0,0.2)' }}>
               <div style={{ fontSize: '0.75rem', color: 'var(--text-dim)' }}>BATCH INSERT CHUNK</div>
               <div style={{ fontSize: '1.2rem', fontWeight: 700, color: '#10B981' }}>5.000 Baris</div>

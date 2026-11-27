@@ -186,7 +186,7 @@ export const UserManagementPage: React.FC<UserManagementPageProps> = ({
               />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
               <div className="input-group">
                 <label className="input-label">Penugasan Peran (RBAC)</label>
                 <select

@@ -115,7 +115,7 @@ WHERE r.level = 1 GROUP BY r.name ORDER BY ratio DESC LIMIT 5;`,
   };
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(320px, 1fr) 300px', gap: '20px', height: 'calc(100vh - 120px)' }}>
+    <div className="responsive-two-col" style={{ height: 'calc(100vh - 120px)' }}>
       {/* Main Chat Interface */}
       <div className="card" style={{ display: 'flex', flexDirection: 'column', height: '100%', padding: '16px 20px' }}>
         {/* Chat Header */}

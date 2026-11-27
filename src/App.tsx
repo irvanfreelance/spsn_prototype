@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { TopNavbar } from './components/TopNavbar';
 import { MapViewPage } from './pages/MapViewPage';
@@ -37,7 +37,11 @@ function AppLayout() {
   // Navigation & UI state
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
 
   // App dataset state
   const [users, setUsers] = useState<User[]>(INITIAL_USERS);
@@ -49,9 +53,7 @@ function AppLayout() {
 
   // Toggle theme handler
   const handleToggleTheme = () => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(nextTheme);
-    document.documentElement.setAttribute('data-theme', nextTheme);
+    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
   };
 
   // Switch role handler for simulation (PRD Section 6 RBAC Matrix)
@@ -167,6 +169,15 @@ function AppLayout() {
 
   return (
     <div className="app-container">
+      {/* Mobile Sidebar Backdrop */}
+      {mobileSidebarOpen && (
+        <div
+          className="mobile-sidebar-backdrop"
+          onClick={() => setMobileSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       {/* Sidebar with real Links and responsive toggle */}
       <Sidebar
         collapsed={sidebarCollapsed}

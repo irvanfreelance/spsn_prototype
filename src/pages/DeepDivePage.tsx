@@ -141,7 +141,7 @@ export const DeepDivePage: React.FC<DeepDivePageProps> = ({ level, regions, loca
       )}
 
       {/* Analytics Charts */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))', gap: '20px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '20px' }}>
         {/* Bar Chart: Komparasi Antar Wilayah Selevel */}
         <div className="card">
           <h3 style={{ fontSize: '1rem', color: 'var(--heading-text)', marginBottom: '16px' }}>

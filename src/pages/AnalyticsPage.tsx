@@ -234,7 +234,7 @@ export const AnalyticsPage: React.FC<AnalyticsPageProps> = ({ locations, regions
           </div>
 
           {/* Charts Row */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '20px' }}>
             <div className="card">
               <h3 style={{ fontSize: '1rem', color: 'var(--heading-text)', marginBottom: '16px' }}>
                 Breakdown Proporsi Afiliasi Ormas Nasional (PRD 8.4)

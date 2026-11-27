@@ -322,7 +322,7 @@ export const MapViewPage: React.FC<MapViewPageProps> = ({ type, locations, curre
       </div>
 
       {/* Main Map + Sidebar Detail Section */}
-      <div style={{ display: 'grid', gridTemplateColumns: activeItem ? '1fr 340px' : '1fr', gap: '20px' }}>
+      <div className={activeItem ? 'responsive-map-grid' : ''} style={!activeItem ? { display: 'grid', gridTemplateColumns: '1fr', gap: '20px' } : undefined}>
         <div style={{ minHeight: '560px' }}>
           <RealMapView
             locations={filteredLocations}
